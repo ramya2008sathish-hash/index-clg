@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JR Training Institute | Student Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF7EF;
+    --paper-deep:#F2EAD8;
+    --rule:#E1D6BC;
+    --ink:#15223B;
+    --ink-soft:#485470;
+    --marigold:#E38A1D;
+    --marigold-deep:#B96C10;
+    --marigold-tint:#FBEBD4;
+    --teal:#127566;
+    --teal-tint:#E2F1EC;
+    --error:#C1432E;
+    --white:#FFFFFF;
+    --radius:14px;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', 'Segoe UI', Arial, sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:
+      repeating-linear-gradient(180deg, transparent 0 31px, var(--rule) 31px 32px),
+      var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  ::selection{background:var(--marigold-tint);color:var(--marigold-deep);}
+
+  /* HERO / HEADER */
+  header{
+    position:relative;
+    background:
+      radial-gradient(circle at 8px 8px, rgba(255,255,255,0.06) 1.5px, transparent 1.6px) 0 0/26px 26px,
+      linear-gradient(135deg,var(--ink) 0%,#0C1526 100%);
+    color:#fff;
+    padding:52px 6% 40px;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:6px;
+    background:repeating-linear-gradient(90deg, var(--marigold) 0 22px, transparent 22px 34px);
+    opacity:0.9;
+  }
+  .hero-inner{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    max-width:1100px;
+    margin:0 auto;
+    flex-wrap:wrap;
+  }
+  .monogram{
+    flex:0 0 auto;
+    width:74px;height:74px;border-radius:50%;
+    background:var(--ink);
+    border:3px solid var(--marigold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);
+    font-weight:700;font-size:1.6rem;color:var(--marigold);
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+  .hero-text .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--marigold);
+    margin-bottom:6px;
+    display:block;
+  }
+  header h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:2.1rem;
+    letter-spacing:0.2px;
+    color:#fff;
+  }
+  header p.tagline{
+    font-size:0.92rem;
+    color:#c7cfe0;
+    margin-top:4px;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--paper);
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    padding:12px 5%;
+    flex-wrap:wrap;
+    border-bottom:1px solid var(--rule);
+  }
+  nav a{
+    color:var(--ink-soft);
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.5px;
+    text-transform:uppercase;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1px solid transparent;
+    transition:all 0.2s ease;
+  }
+  nav a:hover{
+    border-color:var(--marigold);
+    color:var(--marigold-deep);
+    background:var(--marigold-tint);
+  }
+
+  main{
+    max-width:1100px;
+    margin:36px auto;
+    padding:0 5%;
+  }
+
+  .card{
+    background:var(--white);
+    border-radius:var(--radius);
+    border:1px solid var(--rule);
+    box-shadow:0 10px 30px rgba(21,34,59,0.06);
+    padding:34px clamp(20px,4vw,42px);
+    margin-bottom:34px;
+    position:relative;
+  }
+
+  .section-head{margin-bottom:26px;}
+  .section-head .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:var(--marigold-deep);
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-head .eyebrow::before{
+    content:"";
+    width:9px;height:9px;
+    background:var(--marigold);
+    display:inline-block;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    color:var(--ink);
+    font-size:1.7rem;
+    margin-top:8px;
+    padding-bottom:16px;
+    border-bottom:1px solid var(--rule);
+  }
+
+  /* FORM */
+  form{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px 26px;
+  }
+  .full-width{grid-column:1/-1;}
+  .field{display:flex;flex-direction:column;gap:7px;}
+  label{
+    font-weight:600;
+    font-size:0.86rem;
+    color:var(--ink);
+    letter-spacing:0.2px;
+  }
+  label .req{color:var(--marigold-deep);margin-left:2px;}
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea{
+    padding:11px 13px;
+    border:1.5px solid var(--rule);
+    border-radius:8px;
+    font-size:0.95rem;
+    background:var(--paper);
+    color:var(--ink);
+    transition:border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    font-family:var(--font-body);
+  }
+  input::placeholder, textarea::placeholder{color:#9aa2b5;}
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--marigold);
+    background:var(--white);
+    box-shadow:0 0 0 4px var(--marigold-tint);
+  }
+  textarea{resize:vertical;min-height:78px;}
+
+  /* Pill-style radio & checkbox groups */
+  .radio-group, .checkbox-group{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    padding-top:2px;
+  }
+  .radio-group label, .checkbox-group label{
+    font-weight:500;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    cursor:pointer;
+    font-size:0.86rem;
+    padding:8px 14px;
+    border-radius:999px;
+    border:1.5px solid var(--rule);
+    background:var(--paper);
+    color:var(--ink-soft);
+    transition:all 0.18s ease;
+  }
+  .radio-group label:hover, .checkbox-group label:hover{
+    border-color:var(--marigold);
+    color:var(--marigold-deep);
+  }
+  .radio-group label:has(input:checked),
+  .checkbox-group label:has(input:checked){
+    background:var(--ink);
+    border-color:var(--ink);
+    color:#fff;
+  }
+  input[type="radio"], input[type="checkbox"]{
+    accent-color:var(--marigold);
+    width:15px;height:15px;
+    cursor:pointer;
+  }
+
+  .error-msg{
+    color:var(--error);
+    font-size:0.78rem;
+    min-height:16px;
+    font-family:var(--font-mono);
+  }
+
+  .btn-row{
+    grid-column:1/-1;
+    display:flex;
+    gap:14px;
+    margin-top:6px;
+    flex-wrap:wrap;
+    border-top:1px dashed var(--rule);
+    padding-top:24px;
+  }
+  button{
+    padding:13px 30px;
+    border:none;
+    border-radius:999px;
+    font-size:0.92rem;
+    font-weight:600;
+    font-family:var(--font-body);
+    cursor:pointer;
+    transition:transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    letter-spacing:0.2px;
+  }
+  button:hover{transform:translateY(-2px);}
+  .btn-submit{
+    background:var(--marigold);
+    color:#fff;
+    box-shadow:0 6px 16px rgba(227,138,29,0.35);
+  }
+  .btn-submit:hover{background:var(--marigold-deep);}
+  .btn-reset{
+    background:transparent;
+    color:var(--ink-soft);
+    border:1.5px solid var(--rule);
+  }
+  .btn-reset:hover{border-color:var(--ink);color:var(--ink);}
+
+  /* TABLE / ROSTER */
+  .table-wrap{overflow-x:auto;}
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.9rem;
+  }
+  thead tr{
+    background:var(--ink);
+    color:#fff;
+  }
+  th{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  th, td{
+    padding:13px 14px;
+    text-align:left;
+    vertical-align:middle;
+  }
+  tbody tr{
+    border-bottom:1px solid var(--rule);
+    transition:background 0.2s;
+  }
+  tbody tr:hover{background:var(--marigold-tint);}
+  tbody tr:nth-child(even){background:var(--paper-deep);}
+  tbody tr:nth-child(even):hover{background:var(--marigold-tint);}
+
+  .roll-badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:30px;height:30px;
+    border-radius:50%;
+    border:1.5px solid var(--marigold);
+    color:var(--marigold-deep);
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:0.78rem;
+    background:var(--marigold-tint);
+  }
+  .name-cell{display:flex;align-items:center;gap:10px;font-weight:600;}
+  .avatar-dot{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--ink);
+    color:#fff;
+    font-family:var(--font-display);
+    font-size:0.78rem;
+    display:flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+  }
+
+  .empty-state{
+    text-align:center;
+    padding:34px;
+    color:var(--ink-soft);
+    font-style:italic;
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+  }
+
+  .skill-tag{
+    display:inline-block;
+    background:var(--teal-tint);
+    color:var(--teal);
+    padding:3px 10px;
+    border-radius:20px;
+    font-size:0.72rem;
+    font-family:var(--font-mono);
+    margin:2px;
+    border:1px solid rgba(18,117,102,0.25);
+  }
+
+  footer{
+    background:var(--ink);
+    color:#c7cfe0;
+    text-align:center;
+    padding:26px 5%;
+    font-size:0.85rem;
+    margin-top:10px;
+    border-top:4px solid var(--marigold);
+  }
+  footer p:first-child{
+    font-family:var(--font-display);
+    font-size:1.05rem;
+    color:#fff;
+    margin-bottom:6px;
+  }
+  footer a{color:var(--marigold);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (max-width:700px){
+    form{grid-template-columns:1fr;}
+    header{padding:40px 6% 32px;}
+    .hero-inner{gap:16px;}
+    header h1{font-size:1.6rem;}
+    nav{gap:6px;}
+    .card{padding:26px 18px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-inner">
+    <div class="monogram">JR</div>
+    <div class="hero-text">
+      <span class="eyebrow">Skill Training &amp; Placement</span>
+      <h1>JR Training Institute</h1>
+      <p class="tagline">Empowering Careers Through Skills</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#register">Register</a>
+  <a href="#students">Registered Students</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <section class="card" id="register">
+    <div class="section-head">
+      <span class="eyebrow">Enrolment Form</span>
+      <h2>Student Registration</h2>
+    </div>
+    <form id="regForm" novalidate>
+
+      <div class="field">
+        <label for="fullName">Full Name<span class="req">*</span></label>
+        <input type="text" id="fullName" placeholder="Enter your full name">
+        <span class="error-msg" id="err-fullName"></span>
+      </div>
+
+      <div class="field">
+        <label for="email">Email<span class="req">*</span></label>
+        <input type="email" id="email" placeholder="you@example.com">
+        <span class="error-msg" id="err-email"></span>
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile Number<span class="req">*</span></label>
+        <input type="tel" id="mobile" placeholder="10 digit mobile number" maxlength="10">
+        <span class="error-msg" id="err-mobile"></span>
+      </div>
+
+      <div class="field">
+        <label>Gender<span class="req">*</span></label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="Male"> Male</label>
+          <label><input type="radio" name="gender" value="Female"> Female</label>
+          <label><input type="radio" name="gender" value="Other"> Other</label>
+        </div>
+        <span class="error-msg" id="err-gender"></span>
+      </div>
+
+      <div class="field">
+        <label for="department">Department<span class="req">*</span></label>
+        <select id="department">
+          <option value="">-- Select Department --</option>
+          <option value="CSE">CSE</option>
+          <option value="IT">IT</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="MECH">MECH</option>
+          <option value="CIVIL">CIVIL</option>
+        </select>
+        <span class="error-msg" id="err-department"></span>
+      </div>
+
+      <div class="field">
+        <label for="course">Course<span class="req">*</span></label>
+        <select id="course">
+          <option value="">-- Select Course --</option>
+          <option value="Web Development">Web Development</option>
+          <option value="AI & Machine Learning">AI & Machine Learning</option>
+          <option value="Data Science">Data Science</option>
+          <option value="Java Full Stack">Java Full Stack</option>
+          <option value="Cyber Security">Cyber Security</option>
+        </select>
+        <span class="error-msg" id="err-course"></span>
+      </div>
+
+      <div class="field full-width">
+        <label>Skills<span class="req">*</span></label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+          <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+          <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+          <label><input type="checkbox" name="skills" value="Python"> Python</label>
+          <label><input type="checkbox" name="skills" value="Java"> Java</label>
+          <label><input type="checkbox" name="skills" value="SQL"> SQL</label>
+        </div>
+        <span class="error-msg" id="err-skills"></span>
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of Birth<span class="req">*</span></label>
+        <input type="date" id="dob">
+        <span class="error-msg" id="err-dob"></span>
+      </div>
+
+      <div class="field full-width">
+        <label for="address">Address<span class="req">*</span></label>
+        <textarea id="address" placeholder="Enter your full address"></textarea>
+        <span class="error-msg" id="err-address"></span>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset" id="resetBtn">Reset</button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="card" id="students">
+    <div class="section-head">
+      <span class="eyebrow">Live Roster</span>
+      <h2>Registered Students</h2>
+    </div>
+    <div class="table-wrap">
+      <table id="studentTable">
+        <thead>
+          <tr>
+            <th>Roll</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Gender</th>
+            <th>Department</th>
+            <th>Course</th>
+            <th>Skills</th>
+            <th>DOB</th>
+            <th>Address</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <tr id="emptyRow">
+            <td colspan="10" class="empty-state">No students registered yet. Fill the form above to add one.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <p>JR Training Institute</p>
+  <p>&copy; 2026 JR Training Institute. All rights reserved.</p>
+  <p>Contact: <a href="mailto:info@jrtraininginstitute.com">info@jrtraininginstitute.com</a> | +91 98765 43210</p>
+</footer>
+
+<script>
+  const form = document.getElementById('regForm');
+  const tbody = document.getElementById('studentTableBody');
+  const emptyRow = document.getElementById('emptyRow');
+  let studentCount = 0;
+
+  function setError(id, message){
+    document.getElementById('err-' + id).textContent = message;
+  }
+
+  function clearErrors(){
+    document.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+  }
+
+  function calculateAge(dobString){
+    const dob = new Date(dobString);
+    const today = new Date();
+    let age = today.getFullYear() - dob.getFullYear();
+    const m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+      age--;
+    }
+    return age;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearErrors();
+    let isValid = true;
+
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const genderEl = document.querySelector('input[name="gender"]:checked');
+    const department = document.getElementById('department').value;
+    const course = document.getElementById('course').value;
+    const skillEls = document.querySelectorAll('input[name="skills"]:checked');
+    const dob = document.getElementById('dob').value;
+    const address = document.getElementById('address').value.trim();
+
+    // Full Name
+    if (fullName === '') {
+      setError('fullName', 'Full name is required.');
+      isValid = false;
+    }
+
+    // Email
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email === '') {
+      setError('email', 'Email is required.');
+      isValid = false;
+    } else if (!emailPattern.test(email)) {
+      setError('email', 'Enter a valid email address.');
+      isValid = false;
+    }
+
+    // Mobile
+    const mobilePattern = /^[0-9]{10}$/;
+    if (mobile === '') {
+      setError('mobile', 'Mobile number is required.');
+      isValid = false;
+    } else if (!mobilePattern.test(mobile)) {
+      setError('mobile', 'Mobile number must be exactly 10 digits.');
+      isValid = false;
+    }
+
+    // Gender
+    if (!genderEl) {
+      setError('gender', 'Please select a gender.');
+      isValid = false;
+    }
+
+    // Department
+    if (department === '') {
+      setError('department', 'Please select a department.');
+      isValid = false;
+    }
+
+    // Course
+    if (course === '') {
+      setError('course', 'Please select a course.');
+      isValid = false;
+    }
+
+    // Skills
+    if (skillEls.length === 0) {
+      setError('skills', 'Select at least one skill.');
+      isValid = false;
+    }
+
+    // DOB + Age
+    if (dob === '') {
+      setError('dob', 'Date of birth is required.');
+      isValid = false;
+    } else if (calculateAge(dob) <= 18) {
+      setError('dob', 'Age must be greater than 18.');
+      isValid = false;
+    }
+
+    // Address
+    if (address === '') {
+      setError('address', 'Address is required.');
+      isValid = false;
+    }
+
+    if (!isValid) return;
+
+    // Add row to table
+    studentCount++;
+    if (emptyRow) emptyRow.remove();
+
+    const skillsHtml = Array.from(skillEls)
+      .map(s => `<span class="skill-tag">${s.value}</span>`)
+      .join(' ');
+
+    const initial = fullName.charAt(0).toUpperCase();
+    const rollNo = String(studentCount).padStart(3, '0');
+
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td><span class="roll-badge">${rollNo}</span></td>
+      <td><span class="name-cell"><span class="avatar-dot">${initial}</span>${fullName}</span></td>
+      <td>${email}</td>
+      <td>${mobile}</td>
+      <td>${genderEl.value}</td>
+      <td>${department}</td>
+      <td>${course}</td>
+      <td>${skillsHtml}</td>
+      <td>${dob}</td>
+      <td>${address}</td>
+    `;
+    tbody.appendChild(row);
+
+    form.reset();
+    clearErrors();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    clearErrors();
+  });
+</script>
+
+</body>
+</html>
